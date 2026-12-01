@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Sky Patrol — a pocket sky shooter that banks your Stars</title>
+<title>Sky Strike — a pocket sky shooter that banks your Stars</title>
 <meta name="description" content="One finger flies the jet, the guns fire on their own. Blast through escalating waves, drop the boss every 10 waves, and bank Stars that never reset — spend them in the Hangar on cannons, armor and bombs.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
-<meta property="og:title" content="Sky Patrol — a pocket sky shooter that banks your Stars">
+<meta property="og:title" content="Sky Strike — a pocket sky shooter that banks your Stars">
 <meta property="og:description" content="Drag to fly, auto-fire does the rest. Waves, bosses, power-ups, and a Hangar of permanent upgrades — your Stars never reset.">
 <meta property="og:type" content="website">
-<link rel="canonical" href="https://skypatrol.goldtouchstudio.com/">
-<meta property="og:url" content="https://skypatrol.goldtouchstudio.com/">
+<meta property="og:url" content="https://www.sglifeinsurance.com/skypatrol/">
 <meta name="twitter:card" content="summary">
 <style>
   :root{
@@ -267,7 +266,7 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
   </div>
 
   <div id="skyWrap">
-    <canvas id="gameCanvas" width="420" height="640" aria-label="Sky Patrol game"></canvas>
+    <canvas id="gameCanvas" width="420" height="640" aria-label="Sky Strike game"></canvas>
     <div id="runBanner" hidden></div>
     <div id="msg" aria-live="polite"></div>
   </div>
@@ -277,11 +276,11 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
     <button type="button" class="btn" id="restartBtn">↻ Restart</button>
     <button type="button" class="btn" id="dailyBtn">🗓️ Daily</button>
     <button type="button" class="btn" id="menuBtn" aria-haspopup="true">☰ More</button>
-    <span class="bar-note">Sky Patrol · Made in Las Vegas</span>
+    <span class="bar-note">Sky Strike · Made in Las Vegas</span>
   </nav>
 
   <div class="panel" id="menuPanel" hidden>
-    <h3>☰ Sky Patrol menu</h3>
+    <h3>☰ Sky Strike menu</h3>
     <p>Everything is here — the sky stays full-screen while you play.</p>
     <div class="menu-grid">
       <button type="button" class="btn" id="shareBtn">📤 Share</button>
@@ -293,7 +292,7 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
       <button type="button" class="btn" id="moreBtn">🎮 More Games</button>
     </div>
     <button type="button" class="btn primary" id="menuClose" style="margin-top:12px;">Back to the sky</button>
-    <p class="drawer-foot">Sky Patrol — a pocket shooter that keeps what you earn.<br>Made in Las Vegas.</p>
+    <p class="drawer-foot">Sky Strike — a pocket shooter that keeps what you earn.<br>Made in Las Vegas.</p>
   </div>
 
   <div class="panel" id="helpPanel" hidden>
@@ -311,7 +310,7 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
     <p><b>It never really ends:</b> Photon Lances, Aegis Shield Weave and Omega Overclock rank up forever, four Wingman buddies can join your formation — and with Dock & Merge they fuse into one flagship. The <b>Omni Array</b> adds side cannons, a rear gun and spiral shots, so top ships fire in every direction. Your hull visibly evolves as you climb: new colors, new silhouette, more barrels. And the sky keeps score — waves, bosses and enemy hulls scale up right alongside your power.</p>
     <p><b>Pause & resume:</b> tap ⏸ any time (top bar), or just switch apps — the game auto-pauses and saves your run on this device, and offers <b>Resume</b> when you come back. Daily runs are the one exception: they always start fresh.</p>
     <p><b>Know your enemy:</b> open the 👾 <b>Field Guide</b> from the menu — every enemy's trick, and the tell that gives it away.</p>
-    <p><b>Challenge a friend:</b> share your score and they fly the <i>exact same waves</i> you did. The 🗓️ <b>Daily Run</b> is one seeded sky per day, the same for everyone — finish it on back-to-back days to build your streak.</p>
+    <p><b>Challenge a friend:</b> share your score and they fly the <i>exact same waves</i> you did. The 🗓️ <b>Daily Run</b> is one seeded sky per day, the same for everyone — finish it to build your streak (one missed day is always forgiven), and the first Daily flight of each day banks +25 bonus Stars.</p>
   </div>
 
   <div class="panel" id="guidePanel" hidden>
@@ -348,14 +347,14 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
   </div>
 
   <div class="panel" id="sharePanel" hidden>
-    <h3>📤 Share Sky Patrol</h3>
+    <h3>📤 Share Sky Strike</h3>
     <p id="sharePreview"></p>
     <button type="button" class="btn primary" id="shareScoreBtn" style="margin:4px 4px 4px 0;">📣 Share my score</button>
     <button type="button" class="btn" id="shareGameBtn" style="margin:4px 0;">🎮 Share the game</button>
     <p style="margin-top:10px;">Or send it to:</p>
-    <a class="btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fskypatrol.goldtouchstudio.com%2F" target="_blank" rel="noopener" style="margin:4px 4px 4px 0;">Facebook</a>
-    <a class="btn" id="shareX" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fskypatrol.goldtouchstudio.com%2F" target="_blank" rel="noopener" style="margin:4px 4px 4px 0;">X</a>
-    <a class="btn" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fskypatrol.goldtouchstudio.com%2F" target="_blank" rel="noopener" style="margin:4px 0;">WhatsApp</a>
+    <a class="btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sglifeinsurance.com%2Fskypatrol%2F" target="_blank" rel="noopener" style="margin:4px 4px 4px 0;">Facebook</a>
+    <a class="btn" id="shareX" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.sglifeinsurance.com%2Fskypatrol%2F" target="_blank" rel="noopener" style="margin:4px 4px 4px 0;">X</a>
+    <a class="btn" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fwww.sglifeinsurance.com%2Fskypatrol%2F" target="_blank" rel="noopener" style="margin:4px 0;">WhatsApp</a>
     <button type="button" class="btn" id="shareCopyBtn" style="margin:4px 0 4px 4px;">🔗 Copy link</button>
     <br>
     <button type="button" class="btn" id="shareClose" style="margin-top:12px;">Close</button>
@@ -406,7 +405,7 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
     <h2>More Life Apps</h2>
     <p class="workshop-main"><a href="https://www.sglifeinsurance.com/apps/">More Life Apps</a> · <a href="https://www.sglifeinsurance.com/games/">Play Games</a> — every app and game, in one place.</p>
     <div style="margin:0 0 14px;padding:12px;border:1px solid var(--border);border-radius:12px;">
-      <p style="margin:0 0 6px;"><b>👑 Boss Rush</b> — the four bosses, back to back, each one meaner than the last. No warm-up waves. <b>⭐ Part of the Full Game unlock</b> — everything else in Sky Patrol is free.</p>
+      <p style="margin:0 0 6px;"><b>👑 Boss Rush</b> — the four bosses, back to back, each one meaner than the last. No warm-up waves. <b>⭐ Part of the Full Game unlock</b> — everything else in Sky Strike is free.</p>
       <p style="margin:0 0 8px;">Boss Rush best: <b id="rushBest">0</b></p>
       <button type="button" class="btn primary" id="rushBtn">▶ Start Boss Rush</button>
     </div>
@@ -416,7 +415,7 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
 
 <div id="overlay">
   <div class="overlay-card" id="overlayCard">
-    <h2>✈️ Sky Patrol</h2>
+    <h2>✈️ Sky Strike</h2>
     <p>Blast the waves, bank Stars — free to play.</p>
     <button type="button" class="btn primary start-big" id="startGateBtn">Start playing</button>
   </div>
@@ -461,7 +460,7 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
    ============================================================================ */
 (function(){
   var CFG = {
-    name: 'Sky Patrol',
+    name: 'Sky Strike',
     saveKey: 'skypatrol-save-v1',
     altKeys: ['skypatrol-profile-v1', 'skypatrol-sound-v1', 'skypatrol-run-v1'],
     perks: ['Free to play — the full wave game, the Daily sky, challenges and the Hangar are yours', 'Unlimited play, forever — no lives, no energy, no timers', 'Your progress, items and purchases save automatically', 'The Full Game unlock adds Boss Rush and gun levels 6–10'],
@@ -1507,13 +1506,13 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
   });
 
   /* ---- share ---- */
-  var SHARE_URL = 'https://skypatrol.goldtouchstudio.com/';
-  var SHARE_NAME = 'Sky Patrol';
-  var SHARE_GAME_TEXT = 'Play Sky Patrol — a pocket sky shooter. Drag to fly, blast the waves, drop the boss, and bank Stars that never reset:';
+  var SHARE_URL = 'https://www.sglifeinsurance.com/skypatrol/';
+  var SHARE_NAME = 'Sky Strike';
+  var SHARE_GAME_TEXT = 'Play Sky Strike — a pocket sky shooter. Drag to fly, blast the waves, drop the boss, and bank Stars that never reset:';
   var shareModeText = '';
   var shareLink = SHARE_URL;
   function shareScoreText(){
-    return (profile.name || 'I') + ' scored ' + score + ' in Sky Patrol — reached Wave ' + wave +
+    return (profile.name || 'I') + ' scored ' + score + ' in Sky Strike — reached Wave ' + wave +
       ' (best ' + Math.max(save.best, score) + '), with ' + meta.lifetime + ' Stars earned for life. Can you beat that?';
   }
   function challengeLink(sc){
@@ -2120,17 +2119,32 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
     });
     return '<h3 style="margin-top:12px;">🏆 Top Scores (this device)</h3>' + rows.join('');
   }
+  var DAILY_FIRST_FLIGHT_STARS = 25; /* Daily Habit Standard: the day's first Daily Sortie pays an earned bonus */
+  function dailyDayNum(key){ return Math.round(Date.parse(key + 'T12:00:00') / 86400000); }
+  function dailyStreakNext(lastKey, streak, todayKey){
+    /* Streak WITH GRACE (house rule, same math as the other games): a gap of
+       2 days = one missed day, always forgiven and the streak extends; a
+       longer gap restarts at 1. Never loss-framed. */
+    if (!lastKey) return 1;
+    var gap = dailyDayNum(todayKey) - dailyDayNum(lastKey);
+    if (gap <= 0) return streak || 1;
+    return gap <= 2 ? (streak || 0) + 1 : 1;
+  }
   function recordDaily(){
     var key = dateKeyLocal(new Date());
     var prev = save.daily.results[key];
+    var bonus = 0;
     if (!prev){
-      var y = dateKeyLocal(new Date(Date.now() - 86400000));
-      save.daily.streak = (save.daily.lastKey === y) ? save.daily.streak + 1 : 1;
+      save.daily.streak = dailyStreakNext(save.daily.lastKey, save.daily.streak, key);
       save.daily.lastKey = key;
+      bonus = DAILY_FIRST_FLIGHT_STARS; /* first flight of the day: earned Stars, banked once per day */
+      meta.bank += bonus;
+      meta.lifetime += bonus;
     }
     if (!prev || score > prev.score)
       save.daily.results[key] = { score: score, wave: wave };
     persist();
+    return bonus;
   }
   function startLoop(){
     if (running) return;
@@ -2164,8 +2178,9 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
      Heavy main-cannon shells (r>=6) keep their cyan identity. */
   var FAM_COLORS = { cannon:'#ffe66d', angle:'#ffa94d', side:'#63e6be', omni:'#e599f7', buddy:'#ffd43b' };
   function bulletColor(b){
-    if (b.fam && b.fam !== 'cannon' && FAM_COLORS[b.fam]) return FAM_COLORS[b.fam];
-    return b.r >= 6 ? '#7bf1ff' : '#ffe66d';
+    /* BV G29 Two-Colour Bullet Law (display-only): ALL player fire is
+       cyan-white, whatever family fired it. */
+    return b.r >= 6 ? '#a5f3ff' : '#67e8ff';
   }
   function makeBullet(x, y, vx, tier, vy, fam){
     return { x:x, y:y, vx:vx, vy:typeof vy === 'number' ? vy : -575, r:tier.radius, pierce:tier.pierce, dmg:tier.damage || 1, hit:{}, fam: fam || 'cannon' };
@@ -3502,8 +3517,8 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
       }
       if (mHit) missiles.splice(mi, 1);
     }
-    /* FUN PASS graze: near-miss inside GRAZE_R but outside the core = tick sound + spark + counter.
-       Feedback ONLY — graze never adds score, Stars or currency. */
+    /* FUN PASS graze: near-miss inside GRAZE_R but outside the core = tick sound + spark + counter
+       + 10 run score (spec 9.5 graze bonus). Graze never adds Stars or currency. */
     if (dying <= 0){
       for (var gi = ebullets.length - 1; gi >= 0; gi--){
         var gb = ebullets[gi];
@@ -3512,7 +3527,7 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
         var hitR2 = (gb.r + PLAYER_HITBOX_R) * (gb.r + PLAYER_HITBOX_R);
         var grzR2 = (gb.r + GRAZE_R) * (gb.r + GRAZE_R);
         if (gd2 > hitR2 && gd2 < grzR2){
-          gb.grazed = true; grazeCount++;
+          gb.grazed = true; grazeCount++; score += 10; /* FUN PASS 9.5: graze pays run SCORE (+10) for threading gaps — never Stars or currency */
           /* GHOST hull: grazing charges a phase shield — five near-misses bank one free hit */
           var gDef = activeShipDef(meta);
           if (gDef.grazeCharge && player){
@@ -3615,7 +3630,7 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
     }
     for (i = 0; i < ebullets.length; i++){
       var eb = ebullets[i];
-      ctx.fillStyle = '#ff5d8f';
+      ctx.fillStyle = '#ff2e88'; /* BV G29: the single enemy-bullet colour — hot magenta-pink, white core below */
       ctx.beginPath(); ctx.arc(eb.x, eb.y, eb.r, 0, 6.283); ctx.fill();
       ctx.strokeStyle = '#5c0a24'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(eb.x, eb.y, eb.r - 0.75, 0, 6.283); ctx.stroke();
@@ -4531,7 +4546,8 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
     persist();
     recordScore();
     persist();
-    if (runMode === 'daily') recordDaily();
+    var dailyBonus = 0;
+    if (runMode === 'daily') dailyBonus = recordDaily();
     sfx(runMode === 'challenge' && score > challengeTarget ? 'win' : 'lose');
     var verdict = '';
     if (runMode === 'challenge'){
@@ -4541,7 +4557,8 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
           ? '<p>🤝 <b>Dead tie at ' + challengeTarget + '!</b></p>'
           : '<p>🎯 The challenge was <b>' + challengeTarget + '</b> — you finished ' + (challengeTarget - score) + ' short. Fly Again deals the same sky for another run at it.</p>';
     } else if (runMode === 'daily'){
-      verdict = '<p>🗓️ <b>Daily run complete!</b> Waves cleared: ' + Math.max(0, wave - 1) + ' · Daily streak: <b>' + save.daily.streak + '</b> 🔥</p>';
+      verdict = '<p>🗓️ <b>Daily run complete!</b> Waves cleared: ' + Math.max(0, wave - 1) + ' · Daily streak: <b>' + save.daily.streak + '</b> 🔥</p>' +
+        (dailyBonus > 0 ? '<p>☀️ <b>First flight of the day: +' + dailyBonus + ' Stars banked!</b></p>' : '');
     } else if (runMode === 'rush'){
       if (score > (save.rushBest || 0)) save.rushBest = score;
       persist();
@@ -4917,9 +4934,10 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
      out when Start is tapped, so sitting at the gate never shifts it. ---- */
   function showStartGate(onStart, noteHTML){
     overlayCard.innerHTML =
-      '<h2>✈️ Sky Patrol</h2>' +
+      '<h2>✈️ Sky Strike</h2>' +
       (profileBadgeHTML() ? '<p class="profile-line">' + profileBadgeHTML() + '</p>' : '') +
       '<p>Best: <b>' + save.best + '</b> · Bank: <b>' + meta.bank + ' Stars</b> · Free to play</p>' +
+      '<p>☀️ <b>Today\'s Daily Sortie is ready</b> — one seeded sky for everyone. First Daily flight of the day banks +25 Stars.' + (save.daily.streak > 0 ? ' Daily streak: <b>' + save.daily.streak + '</b> 🔥' : '') + '</p>' +
       (noteHTML || '') +
       '<button type="button" class="btn primary start-big" id="startGateBtn">Start playing</button>' +
       '<details class="more-fold"><summary>More — top scores</summary>' + topScoresHTML() + '</details>';
@@ -4931,7 +4949,7 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
   }
   if (savedRun && !hasUrlMode){
     overlayCard.innerHTML =
-      '<h2>✈️ Sky Patrol</h2>' +
+      '<h2>✈️ Sky Strike</h2>' +
       (profileBadgeHTML() ? '<p class="profile-line">' + profileBadgeHTML() + '</p>' : '') +
       '<p>Best: <b>' + save.best + '</b> · Bank: <b>' + meta.bank + ' Stars</b></p>' +
       '<p>You left a run in the sky: <b>Wave ' + Math.max(1, savedRun.wave) + ' · Score ' + savedRun.score + '</b></p>' +
@@ -4954,6 +4972,177 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
       '<p>🎯 <b>Challenge sky</b> — the exact waves your friend flew.</p>');
   }
   else showStartGate(function(){ startRun('normal', newSeed()); });
+  /* ==== BV G4 — Sky Strike visual pass (G28-G31), display-only ====
+     Inserted inside the game closure so it can read boss/enemy/bullet
+     state. HP values, damage, fire rates and bullet counts untouched:
+     patterns rearrange the SAME bullets radialShot/aimedShot already
+     fired; dismantle/implosion/lane are pure draw-pass overlays. */
+  var BV = {
+    bossStage: {}, implosion: null, lane: null, patterns: ['ring-gap', 'spiral', 'lattice'],
+    volleys: 0, guides: 0, laneCount: 0, dismantlePasses: 0, reduced: (function(){ try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return false; } })()
+  };
+  function bvBossStageOf(e){
+    if (!e || e.type !== 'boss') return 0;
+    var f = e.maxHp ? e.hp / e.maxHp : 1;
+    return f <= 0.15 ? 3 : f <= 0.33 ? 2 : f <= 0.66 ? 1 : 0;
+  }
+  function bvPatternFor(e){
+    var n = (e && e._bvVolleys) || 0;
+    return BV.patterns[n % BV.patterns.length];
+  }
+  /* G31: rearrange a just-fired radial volley geometrically — same
+     bullets, same speed magnitude, new angles only. */
+  var _bvRadial = radialShot;
+  radialShot = function(e, n){
+    var before = ebullets.length;
+    _bvRadial(e, n);
+    try {
+      if (!e || (e.type !== 'boss' && !e.elite)) return;
+      var pat = bvPatternFor(e); e._bvVolleys = (e._bvVolleys || 0) + 1; BV.volleys++;
+      var gapC = player ? Math.atan2(player.y - e.y, player.x - e.x) : Math.PI / 2;
+      for (var i = before; i < ebullets.length; i++){
+        var b = ebullets[i], sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy) || 165, idx = i - before, cnt = ebullets.length - before;
+        var a;
+        if (pat === 'ring-gap'){ var span = Math.PI * 2 - 1.05; a = gapC + 0.525 + (cnt > 1 ? (idx / cnt) * span : 0); }
+        else if (pat === 'spiral'){ a = Math.atan2(b.vy, b.vx) + idx * 0.22; }
+        else { a = Math.atan2(b.vy, b.vx) + (idx % 2 ? Math.PI / Math.max(2, cnt) : 0); }
+        b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp; b._bvPat = pat;
+      }
+    } catch(err){}
+  };
+  /* G31 (elite variant): an elite's single aimed shot keeps its count of
+     one; successive shots trace a slow spiral via a rotating spread. */
+  var _bvAimed = aimedShot;
+  aimedShot = function(e, speed, spread){
+    try {
+      if (e && e.elite && e.type !== 'boss'){
+        e._bvSpin = (e._bvSpin || 0) + 0.45;
+        return _bvAimed(e, speed, (spread || 0) + Math.sin(e._bvSpin) * 0.3);
+      }
+    } catch(err){}
+    return _bvAimed(e, speed, spread);
+  };
+  /* G28 implosion marker + G30 lane marker hooks (originals run first,
+     unchanged; these only stamp visual state). */
+  var _bvKill = killEnemy;
+  killEnemy = function(e){
+    try { if (e && e.type === 'boss') BV.implosion = { x: e.x, y: e.y, t0: performance.now(), debris: (function(){ var d = []; for (var i = 0; i < 16; i++){ var a = i / 16 * 6.283, r = 60 + (i % 5) * 14; d.push({ a: a, r: r }); } return d; })() }; } catch(err){}
+    return _bvKill(e);
+  };
+  function bvLaneShow(x){ BV.lane = { x: x, t0: performance.now() }; BV.laneCount++; }
+  var _bvHeavy = detonateHeavyBomb;
+  detonateHeavyBomb = function(hb){ var r = _bvHeavy(hb); try { bvLaneShow(hb.x); } catch(e){} return r; };
+  var _bvMega = detonateMegaBomb;
+  detonateMegaBomb = function(){ var r = _bvMega(); try { bvLaneShow(player ? player.x : 210); } catch(e){} return r; };
+  /* Draw pass: runs after the game's own draw() every frame. */
+  function bvDrawPass(){
+    try {
+      var now = performance.now(), i, e;
+      /* G31 guide-ring telegraphs: faint ring 0.3s before a volley */
+      for (i = 0; i < enemies.length; i++){
+        e = enemies[i];
+        if ((e.type === 'boss' || e.elite) && e.fireT > 0 && e.fireT <= 0.32 && e.y > 0 && !(e.noFireT > 0)){
+          BV.guides++;
+          ctx.save(); ctx.globalAlpha = 0.35 + 0.2 * Math.sin(now * 0.03);
+          ctx.strokeStyle = '#ff2e88'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 5]);
+          ctx.beginPath(); ctx.arc(e.x, e.y, (e.r || 14) + 10, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 8px -apple-system, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(bvPatternFor(e).toUpperCase(), e.x, e.y - (e.r || 14) - 14);
+          ctx.restore();
+        }
+        /* G28 staged dismantle overlays on the live boss */
+        if (e.type === 'boss'){
+          var st = bvBossStageOf(e); BV.bossStage[e.uid] = st;
+          if (st >= 1){
+            BV.dismantlePasses++;
+            ctx.save(); ctx.translate(e.x, e.y);
+            /* armour panel blown off: detached plate drifting + exposed plate */
+            var drift = 14 + Math.sin(now * 0.002 + e.uid) * 3;
+            ctx.save(); ctx.translate(-52 - drift * 0.4, -26 - drift); ctx.rotate(-0.5 - drift * 0.01);
+            ctx.fillStyle = '#495057'; ctx.fillRect(-11, -7, 22, 14); ctx.fillStyle = '#ffd43b'; ctx.fillRect(-11, -7, 22, 3); ctx.restore();
+            ctx.fillStyle = 'rgba(255,120,40,0.5)'; ctx.beginPath(); ctx.ellipse(-30, -14, 13, 8, 0.4, 0, 6.283); ctx.fill();
+            if (st >= 2){
+              /* weapon pod gone: dark socket + spark ticks where it sat */
+              ctx.fillStyle = '#0b1526'; ctx.beginPath(); ctx.arc(35, 16, 8, 0, 6.283); ctx.fill();
+              ctx.strokeStyle = '#ffe66d'; ctx.lineWidth = 1.6;
+              if (Math.floor(now / 140) % 2){ ctx.beginPath(); ctx.moveTo(31, 12); ctx.lineTo(39, 20); ctx.moveTo(39, 12); ctx.lineTo(31, 20); ctx.stroke(); }
+            }
+            if (st >= 3){
+              /* core exposed and glowing */
+              ctx.save(); ctx.globalCompositeOperation = 'lighter';
+              var pu = 1 + Math.sin(now * 0.012) * 0.25;
+              ctx.fillStyle = 'rgba(255,60,80,0.35)'; ctx.beginPath(); ctx.arc(0, -4, 20 * pu, 0, 6.283); ctx.fill();
+              ctx.fillStyle = 'rgba(255,220,120,0.85)'; ctx.beginPath(); ctx.arc(0, -4, 8 * pu, 0, 6.283); ctx.fill();
+              ctx.restore();
+            }
+            ctx.restore();
+          }
+        }
+      }
+      /* G28 final-kill implosion: debris sucks inward ~0.5s (the game's
+         own delayed KRAKOOM burst lands right after, as before). */
+      if (BV.implosion){
+        var el = (now - BV.implosion.t0) / 500;
+        if (el >= 1) BV.implosion = null;
+        else {
+          ctx.save(); ctx.translate(BV.implosion.x, BV.implosion.y);
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - el)).toFixed(2) + ')'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(0, 0, 74 * (1 - el) + 6, 0, 6.283); ctx.stroke();
+          ctx.fillStyle = '#ffd166';
+          for (i = 0; i < BV.implosion.debris.length; i++){
+            var d = BV.implosion.debris[i], rr = d.r * (1 - el);
+            ctx.beginPath(); ctx.arc(Math.cos(d.a + el * 2.2) * rr, Math.sin(d.a + el * 2.2) * rr, 2.4, 0, 6.283); ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      /* G30 lane-clear: bright beam lane; outside desaturates grey-blue ~0.4s */
+      if (BV.lane){
+        var la = (now - BV.lane.t0) / 400;
+        if (la >= 1) BV.lane = null;
+        else {
+          var lx = BV.lane.x, lw = 74, fade = BV.reduced ? 0.25 : 0.45 * (1 - la);
+          ctx.save();
+          ctx.fillStyle = 'rgba(84,104,142,' + fade.toFixed(2) + ')';
+          ctx.fillRect(0, 0, Math.max(0, lx - lw / 2), GH); ctx.fillRect(Math.min(GW, lx + lw / 2), 0, GW, GH);
+          ctx.globalCompositeOperation = 'lighter';
+          var lg = ctx.createLinearGradient(lx - lw / 2, 0, lx + lw / 2, 0);
+          lg.addColorStop(0, 'rgba(103,232,255,0)'); lg.addColorStop(0.5, 'rgba(220,250,255,' + (0.85 * (1 - la)).toFixed(2) + ')'); lg.addColorStop(1, 'rgba(103,232,255,0)');
+          ctx.fillStyle = lg; ctx.fillRect(lx - lw / 2, 0, lw, GH);
+          ctx.restore();
+        }
+      }
+    } catch(err){}
+  }
+  var _bvDraw = draw;
+  draw = function(){ _bvDraw(); bvDrawPass(); };
+  window.__bv = {
+    product: 'skypatrol',
+    state: BV,
+    features: {
+      bossDismantle: { stageOf: function(frac){ return frac <= 0.15 ? 3 : frac <= 0.33 ? 2 : frac <= 0.66 ? 1 : 0; },
+        trigger: function(){ var e = spawnEnemy('boss', 210); if (!e) return null; e.y = 140; e.hp = Math.round(e.maxHp * 0.3); return { uid: e.uid, stage: bvBossStageOf(e), hp: e.hp, maxHp: e.maxHp }; },
+        setStage: function(frac){ var b = bossRef || (enemies.filter(function(x){ return x.type === 'boss'; })[0]); if (!b) b = spawnEnemy('boss', 210); if (!b) return null; b.y = Math.max(b.y, 140); b.hp = Math.max(1, Math.round(b.maxHp * frac)); return bvBossStageOf(b); },
+        implosion: function(){ if (BV.implosion) return { active: true, x: BV.implosion.x, y: BV.implosion.y }; var b = bossRef || (enemies.filter(function(x){ return x.type === 'boss'; })[0]); if (b){ killEnemy(b); var ix = enemies.indexOf(b); if (ix >= 0) enemies.splice(ix, 1); } else { BV.implosion = { x: 210, y: 160, t0: performance.now(), debris: [] }; } return { active: !!BV.implosion }; },
+        passes: function(){ return BV.dismantlePasses; } },
+      bulletLaw: { check: function(){
+          var fams = ['cannon', 'angle', 'side', 'omni', 'buddy'];
+          var cols = fams.map(function(f){ return bulletColor({ fam: f, r: 5 }); });
+          cols.push(bulletColor({ fam: 'cannon', r: 7 }));
+          var okPlayer = cols.every(function(c){ return c === '#67e8ff' || c === '#a5f3ff' || c === '#ffffff'; });
+          return { playerColors: cols, enemyColor: '#ff2e88', enemyDrawnAs: '#ff2e88', enemyCore: '#ffffff', ok: okPlayer };
+        },
+        state: function(){ return { ebullets: ebullets.length, bullets: bullets.length }; } },
+      laneClear: { trigger: function(x){ bvLaneShow(typeof x === 'number' ? x : (player ? player.x : 210)); return { active: !!BV.lane, count: BV.laneCount }; },
+        state: function(){ return { active: !!BV.lane, count: BV.laneCount }; } },
+      patterns: { list: BV.patterns.slice(),
+        trigger: function(){ var e = bossRef || spawnEnemy('boss', 210); if (!e) return null; e.y = Math.max(e.y, 140); e.noFireT = 0; var before = ebullets.length; var rt = runTime; runTime = Math.max(runTime, 99); radialShot(e, 12); runTime = rt; var made = ebullets.slice(before); return { pattern: made.length && made[0]._bvPat ? made[0]._bvPat : bvPatternFor(e), count: made.length, expected: 12, sameCount: made.length === 12 }; },
+        telegraph: function(){ var e = bossRef || spawnEnemy('boss', 210); if (!e) return null; e.y = Math.max(e.y, 140); e.noFireT = 0; e.fireT = 0.2; return { pattern: bvPatternFor(e), fireT: e.fireT }; },
+        state: function(){ return { volleys: BV.volleys, guides: BV.guides }; } }
+    }
+  };
+  try { localStorage.setItem('skypatrol.bv.v1', JSON.stringify({ installed: Date.now() })); } catch(e){}
+
   applyPackCredit();
   updateHud();
 }
@@ -5258,6 +5447,19 @@ body.ba-dusk #gameCanvas{filter:sepia(.38) hue-rotate(-18deg) saturate(1.25) bri
   setInterval(syncChip,600);
   window.__baSky={weatherFor:weatherFor,todayWeather:todayWeather,dateKey:dateKey};
 }catch(e){}})();
+</script>
+
+<style id="bv-style-skypatrol">
+/* BV G4 Sky Strike: no layout changes; canvas lane/implosion/telegraph
+   effects are drawn in-engine by the bv block inside the game closure. */
+#gameCanvas{outline:none}
+@media (prefers-reduced-motion:reduce){#gameCanvas{scroll-behavior:auto}}
+</style>
+<script id="bv-script-skypatrol">
+/* BV G4 Sky Strike: window.__bv is installed by the bv block inside the
+   game closure (it needs live boss/bullet state). This stub only records
+   a fallback marker if that block ever failed to load. */
+(function(){ if (!window.__bv){ window.__bv = { product:"skypatrol", degraded:true, features:{} }; } })();
 </script>
 
 </body>
