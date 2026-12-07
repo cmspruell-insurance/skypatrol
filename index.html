@@ -159,6 +159,25 @@
   .avatar-opt.sel{border-color:var(--accent);}
   #runBanner{position:absolute;top:calc(50% - var(--canvas-h,640px) / 2 + 8px);left:50%;transform:translateX(-50%);z-index:6;width:max-content;max-width:calc(100% - 18px);margin:0;text-align:center;background:rgba(18,35,61,.92);border:1px solid var(--accent);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--ink);pointer-events:none;}
   #runBanner[hidden]{display:none;}
+  /* ===== DRAFT-A-SKY SORTIE (Idea 20, Daily Sortie only, once per sortie) ===== */
+  #draftSkyBar{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:8px auto 4px;padding:12px;background:rgba(18,35,61,.92);border:2px solid var(--accent);border-radius:16px;max-width:560px;width:calc(100% - 16px);box-sizing:border-box;}
+  #draftSkyBar[hidden]{display:none;}
+  #draftSkyBar .dsk-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink);text-align:center;}
+  .dsk-cards{display:flex;gap:8px;}
+  .dsk-card{flex:1 1 0;background:#0d2142;border:2px solid var(--muted,#5b7ba6);border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;touch-action:manipulation;font-family:inherit;color:var(--ink);}
+  .dsk-card:hover,.dsk-card:focus-visible{border-color:var(--accent);}
+  .dsk-card .dsk-icon{font-size:22px;line-height:1;}
+  .dsk-card .dsk-name{font-size:12px;font-weight:800;}
+  .dsk-card .dsk-desc{font-size:11px;color:var(--muted,#9fb6d4);text-align:center;}
+  #draftSkyBar .dsk-note{font-size:11px;color:var(--muted,#9fb6d4);text-align:center;}
+  #draftSkySkip{background:none;border:none;color:var(--muted,#9fb6d4);font-size:12px;cursor:pointer;padding:4px 8px;font-family:inherit;text-decoration:underline;}
+  #draftSkyLane{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--canvas-h,640px) * 0.65625);height:var(--canvas-h,640px);max-width:100%;z-index:5;pointer-events:none;border-radius:4px;}
+  #draftSkyLane[hidden]{display:none;}
+  #draftSkyLane.lane-dawn{background:linear-gradient(180deg,rgba(255,170,80,.05),rgba(255,120,60,.16) 76%,rgba(255,190,90,.32));}
+  #draftSkyLane.lane-storm{background:linear-gradient(90deg,rgba(5,9,20,.58),rgba(5,9,20,.07) 32%,rgba(5,9,20,.07) 68%,rgba(5,9,20,.58)),linear-gradient(180deg,rgba(5,9,20,.34),rgba(5,9,20,0) 26%);}
+  #draftSkyLane.lane-highcloud{background:radial-gradient(ellipse 180px 44px at 22% 12%,rgba(255,255,255,.34),rgba(255,255,255,0) 70%),radial-gradient(ellipse 220px 52px at 74% 8%,rgba(255,255,255,.30),rgba(255,255,255,0) 70%),radial-gradient(ellipse 160px 38px at 52% 22%,rgba(255,255,255,.20),rgba(255,255,255,0) 70%);}
+  #draftSkyChip{position:absolute;top:calc(50% - var(--canvas-h,640px)/2 + 68px);left:50%;transform:translateX(-50%);z-index:6;width:max-content;max-width:calc(100% - 18px);text-align:center;background:rgba(18,35,61,.92);border:1px solid var(--accent);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--ink);pointer-events:none;}
+  #draftSkyChip[hidden]{display:none;}
   .sound-opt{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin:6px 0;cursor:pointer;min-height:44px;}
   .sound-opt input{width:20px;height:20px;flex:none;}
   @media (max-width:560px){ .header-chip{display:none;} }
@@ -276,9 +295,21 @@ animation:fbTwinkle 2.8s ease-in-out infinite alternate}
 
   <div id="skyWrap">
     <canvas id="gameCanvas" width="420" height="640" aria-label="Sky Strike game"></canvas>
+    <div id="draftSkyLane" hidden></div>
     <div id="runBanner" hidden></div>
+    <div id="draftSkyChip" hidden></div>
     <div id="msg" aria-live="polite"></div>
   </div>
+<div id="draftSkyBar" hidden>
+  <span class="dsk-label">✈ Draft-a-Sky — pick 1 of 3 lanes for today's sortie</span>
+  <div class="dsk-cards" role="group" aria-label="Draft-a-Sky lane choices">
+    <button type="button" class="dsk-card" data-lane="dawn"><span class="dsk-icon">🌅</span><span class="dsk-name">Dawn</span><span class="dsk-desc">Warm sunrise light over the sky</span></button>
+    <button type="button" class="dsk-card" data-lane="storm"><span class="dsk-icon">⛈️</span><span class="dsk-name">Storm Gap</span><span class="dsk-desc">Dark storm edges, a clear gap to fly</span></button>
+    <button type="button" class="dsk-card" data-lane="highcloud"><span class="dsk-icon">☁️</span><span class="dsk-name">High Cloud</span><span class="dsk-desc">Soft cloud wisps high over the sky</span></button>
+  </div>
+  <span class="dsk-note">Daily Sortie only · once per sortie · optional — the same sky and difficulty, your lane</span>
+  <button type="button" id="draftSkySkip">Keep today's sky as it is</button>
+</div>
 
   <nav class="controls" aria-label="Game controls">
     <button type="button" class="btn primary" id="bombBtn">💣 Bomb (0)</button>
@@ -2138,6 +2169,7 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
     document.getElementById('pauseBtn').textContent = '⏸';
     overlayEl.hidden = true; pauseOverlayEl.hidden = true;
     persist(); updateHud(); renderBanner();
+    skyDraftStart(mode);   /* Draft-a-Sky: offer 1-of-3 lanes at a Daily Sortie's launch (other modes hide it) */
     if (mode === 'challenge') say('Challenge sky dealt — the exact waves your friend flew. Good luck!');
     else if (mode === 'daily') say('Daily sky dealt — everyone flies these same waves today.');
     else if (mode === 'dusk') say('🌆 Dusk Sortie — fog on the deck and every score pays ×1.5. Optional run: your Daily sky and streak stay untouched.');
@@ -2146,6 +2178,57 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
     else say('Drag to fly — your guns fire on their own!');
     startLoop();
   }
+  /* ---- DRAFT-A-SKY SORTIE (Idea 20) ----
+     At a Daily Sortie's launch, the player may draft 1 of 3 sky cards
+     — Dawn / Storm Gap / High Cloud — setting the sortie's weather
+     lane. The lane is VISUAL weather in this game's existing weather
+     family (the BA daily-weather treatment is likewise visual-only:
+     warm dusk/clear light, crosswind drift, cloud wisps): Dawn paints
+     warm sunrise light, Storm Gap darkens the storm edges around a
+     clear central gap, High Cloud lays soft wisps over the top of the
+     sky. Same difficulty — no scoring, enemy, wave, seed, price or
+     save change; the Daily seed is worked out exactly as before. The
+     panel is optional and non-blocking (the sortie launches on the
+     Daily tap exactly as before; an unpicked draft can be skipped).
+     The choice is recorded only under the NEW key 'skypatrol.draft.v1'. */
+  var SKY_DRAFT_KEY = 'skypatrol.draft.v1';
+  var SKY_DRAFT_LANES = {
+    dawn: { name: 'Dawn', icon: '🌅', cls: 'lane-dawn' },
+    storm: { name: 'Storm Gap', icon: '⛈️', cls: 'lane-storm' },
+    highcloud: { name: 'High Cloud', icon: '☁️', cls: 'lane-highcloud' }
+  };
+  var skyDraft = { lane: null, offered: false };
+  function skyDraftApply(lane){
+    var ov = document.getElementById('draftSkyLane'), chip = document.getElementById('draftSkyChip');
+    var def = SKY_DRAFT_LANES[lane];
+    if (!def){ if (ov) ov.hidden = true; if (chip) chip.hidden = true; return; }
+    if (ov){ ov.className = def.cls; ov.hidden = false; }
+    if (chip){ chip.textContent = def.icon + ' ' + def.name + ' lane'; chip.hidden = false; }
+  }
+  function skyDraftHideBar(){ var b = document.getElementById('draftSkyBar'); if (b) b.hidden = true; }
+  function skyDraftStart(mode){
+    skyDraft.lane = null; skyDraft.offered = false;
+    var ov = document.getElementById('draftSkyLane'), chip = document.getElementById('draftSkyChip');
+    if (ov) ov.hidden = true; if (chip) chip.hidden = true;
+    if (mode !== 'daily'){ skyDraftHideBar(); return; }
+    skyDraft.offered = true;
+    var bar = document.getElementById('draftSkyBar'); if (bar) bar.hidden = false;
+  }
+  function chooseSkyDraft(lane){
+    if (!skyDraft.offered || skyDraft.lane || !SKY_DRAFT_LANES[lane]) return false;
+    skyDraft.lane = lane;
+    skyDraftApply(lane);
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem(SKY_DRAFT_KEY, JSON.stringify({ day: dateKeyLocal(new Date()), runSeed: runSeed, lane: lane })); } catch(e){}
+    skyDraftHideBar();
+    say(SKY_DRAFT_LANES[lane].icon + ' ' + SKY_DRAFT_LANES[lane].name + ' lane — same sky, your weather. Good flying!');
+    return true;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.dsk-card'), function(btn){
+    btn.addEventListener('click', function(){ chooseSkyDraft(btn.getAttribute('data-lane')); });
+  });
+  var skyDraftSkipBtn = document.getElementById('draftSkySkip');
+  if (skyDraftSkipBtn) skyDraftSkipBtn.addEventListener('click', function(){ skyDraftHideBar(); say('Kept today\'s sky as it is.'); });
+  window.__spDraft = { state: function(){ return { offered: skyDraft.offered, lane: skyDraft.lane, overlayClass: (document.getElementById('draftSkyLane') || {}).className || '', overlayHidden: !!(document.getElementById('draftSkyLane') || {}).hidden }; }, choose: chooseSkyDraft };
   function startDailyRun(){
     startRun('daily', seedFromString(THEME.saveKey + ':daily:' + dateKeyLocal(new Date())), 0);
   }
