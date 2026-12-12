@@ -2074,7 +2074,11 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
   /* VFX upgrade (visual only) */
   var shakeAmp = 4, shakeDur = 0.3, hitStopT = 0, slowMoT = 0, timeScale = 1, vignetteT = 0;
   var casings = [], bursts = [], particlePool = [], casingPool = [];
-  function addShake(mag, dur){ if (calmSky()) return; /* CALM SKY: no screen shake */ if (mag >= shakeAmp || shakeT <= 0){ shakeAmp = mag; } shakeDur = Math.max(0.01, dur || 0.3); shakeT = Math.max(shakeT, shakeDur); }
+  /* DEC12 #22 My-Sky Sliders: Daily Sortie ONLY multipliers, fed by the
+     dec12sp panel via window.__dec12MySky (key skypatrol.dec12.mysky.v1).
+     Pacing only — score, Stars and medal math are never read or changed here. */
+  function mySkyMul(kind){ try{ if (runMode !== 'daily') return 1; var s = window.__dec12MySky; var v = s ? +s[kind] : 1; return (isFinite(v) && v >= 0) ? v : 1; }catch(e){ return 1; } }
+  function addShake(mag, dur){ mag = mag * mySkyMul('shake'); /* DEC12 #22: Screen Shake slider */ if (calmSky()) return; /* CALM SKY: no screen shake */ if (mag >= shakeAmp || shakeT <= 0){ shakeAmp = mag; } shakeDur = Math.max(0.01, dur || 0.3); shakeT = Math.max(shakeT, shakeDur); }
   var calmNow = false; /* CALM SKY: per-frame snapshot of calmSky(), refreshed at the top of draw() */
   function obtainParticle(){ return particlePool.pop() || {}; }
   function spawnVFX(o){ if (particles.length >= MAX_PARTICLES) return null; var q = obtainParticle(); q.smoke = false; q.bounced = false; q.rot = 0; q.vr = 0; q.w = 4; q.h = 3; for (var k in o) q[k]=o[k]; q.maxLife = q.life; particles.push(q); return q; }
@@ -2366,7 +2370,7 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
       if (hitStopT > 0){ hitStopT -= rawDt; /* freeze updates, render continues */ }
       else {
         if (slowMoT > 0){ slowMoT -= rawDt; timeScale = 0.35; } else if (puSlowT > 0){ puSlowT -= rawDt; timeScale = 0.45; } else timeScale = 1;
-        update(rawDt * timeScale);
+        update(rawDt * timeScale * mySkyMul('game')); /* DEC12 #22: Game Speed slider (Daily Sortie only) */
       }
     }
     draw();
@@ -3554,9 +3558,10 @@ if (typeof document !== 'undefined' && document.getElementById && document.getEl
       b.x += b.vx * dt; b.y += b.vy * dt;
       if (b.y < -20 || b.x < -10 || b.x > GW + 10) bullets.splice(i, 1);
     }
+    var pm12 = mySkyMul('proj'); /* DEC12 #22: Projectile Speed slider scales enemy projectile movement (Daily Sortie only) */
     for (i = ebullets.length - 1; i >= 0; i--){
       b = ebullets[i];
-      b.x += b.vx * dt; b.y += b.vy * dt;
+      b.x += b.vx * dt * pm12; b.y += b.vy * dt * pm12;
       if (b.y < -20 || b.y > GH + 20 || b.x < -20 || b.x > GW + 20) ebullets.splice(i, 1);
     }
   }
@@ -6121,6 +6126,55 @@ try{
     if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
     build();
     window.__dec10SkyPlan={marker:"skypatrol-flight-plan",stages:["launch","weather","landing"]};
+  }catch(e){ /* additive module: never break the game */ }
+})();
+</script>
+
+<!-- DEC12 skypatrol: My-Sky Sliders (#22) — Daily Sortie only -->
+<style id="dec12sp-style">
+#dec12sp-panel{max-width:560px;width:calc(100% - 16px);margin:10px auto;padding:12px;box-sizing:border-box;background:rgba(13,28,52,.95);border:2px solid #7fb2e8;border-radius:16px;color:#eaf2ff;font-family:inherit}
+#dec12sp-panel .sp12-title{font-size:12px;font-weight:800;letter-spacing:.08em;text-align:center;margin-bottom:8px}
+#dec12sp-panel .sp12-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+#dec12sp-panel .sp12-row label{flex:0 0 118px;font-size:12.5px;font-weight:700}
+#dec12sp-panel .sp12-row input[type="range"]{flex:1 1 auto;min-height:32px;accent-color:#ffd166;cursor:pointer}
+#dec12sp-panel .sp12-val{flex:0 0 44px;text-align:right;font-size:12.5px;font-weight:800;color:#ffd166}
+#dec12sp-panel .sp12-note{font-size:11.5px;color:#9db8d8;text-align:center;margin-top:8px;line-height:1.45}
+</style>
+<div id="dec12sp-panel" data-dec12="skypatrol-mysky-sliders" hidden>
+  <div class="sp12-title">🎚️ MY-SKY SLIDERS — TUNE YOUR DAILY SORTIE</div>
+  <div class="sp12-row"><label for="dec12sp-game">🕹️ Game Speed</label><input type="range" id="dec12sp-game" min="0.5" max="1.5" step="0.05" value="1"><span class="sp12-val" id="dec12sp-gameVal">100%</span></div>
+  <div class="sp12-row"><label for="dec12sp-proj">💥 Projectile Speed</label><input type="range" id="dec12sp-proj" min="0.5" max="1.5" step="0.05" value="1"><span class="sp12-val" id="dec12sp-projVal">100%</span></div>
+  <div class="sp12-row"><label for="dec12sp-shake">📳 Screen Shake</label><input type="range" id="dec12sp-shake" min="0" max="2" step="0.05" value="1"><span class="sp12-val" id="dec12sp-shakeVal">100%</span></div>
+  <div class="sp12-note">Daily Sortie only — set them before you fly; they are saved for you on this device. These sliders change pacing only, never points: <b>medals and Stars stay earnable on any setting</b>, exactly as always. Other modes fly untouched.</div>
+</div>
+<script id="dec12sp-script">
+(function(){
+  "use strict";
+  try{
+    var KEY="skypatrol.dec12.mysky.v1"; /* DEC12 #22: new key — existing saves untouched */
+    var panel=document.getElementById("dec12sp-panel");
+    if(!panel) return;
+    function clamp(kind,v){ v=+v; if(!isFinite(v)) v=1; if(kind==="shake") return Math.min(2,Math.max(0,v)); return Math.min(1.5,Math.max(0.5,v)); }
+    var settings={game:1,proj:1,shake:1};
+    try{ var saved=JSON.parse(localStorage.getItem(KEY)||"null"); if(saved){ settings.game=clamp("game",saved.game); settings.proj=clamp("proj",saved.proj); settings.shake=clamp("shake",saved.shake); } }catch(e){}
+    function publish(){ window.__dec12MySky={game:settings.game,proj:settings.proj,shake:settings.shake}; }
+    function save(){ try{ localStorage.setItem(KEY, JSON.stringify(settings)); }catch(e){} }
+    publish();
+    [["game","dec12sp-game","dec12sp-gameVal"],["proj","dec12sp-proj","dec12sp-projVal"],["shake","dec12sp-shake","dec12sp-shakeVal"]].forEach(function(triple){
+      var kind=triple[0], input=document.getElementById(triple[1]), val=document.getElementById(triple[2]);
+      if(!input) return;
+      input.value=settings[kind];
+      if(val) val.textContent=Math.round(settings[kind]*100)+"%";
+      input.addEventListener("input",function(){
+        settings[kind]=clamp(kind,input.value);
+        if(val) val.textContent=Math.round(settings[kind]*100)+"%";
+        publish(); save();
+      });
+    });
+    var anchor=document.getElementById("dec10sp-panel")||document.getElementById("draftSkyBar")||document.getElementById("dailyBtn")||document.getElementById("gameCanvas");
+    if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+    panel.hidden=false;
+    window.__dec12SkySliders={marker:"skypatrol-dec12-mysky-sliders",key:KEY,settings:function(){return {game:settings.game,proj:settings.proj,shake:settings.shake};}};
   }catch(e){ /* additive module: never break the game */ }
 })();
 </script>
