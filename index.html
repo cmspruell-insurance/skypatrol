@@ -7352,5 +7352,115 @@ render();
 </script>
 <!-- /JAN1 skypatrol #19 -->
 <div style="height:58vh"></div>
+
+<!-- JAN2 skypatrol #19 -->
+<section class="d02" id="jan2-skypatrol-19">
+<style>
+.d02{border:2px solid #C62828;border-radius:16px;padding:16px;margin:22px auto;max-width:560px;background:#fff;color:#212121;font-family:inherit}
+.d02 h3{margin:0 0 6px;font-size:1.12rem;color:#C62828}
+.d02 p{margin:4px 0;line-height:1.45}
+.d02 .status{font-weight:700;margin-top:10px;min-height:1.3em}
+.d02 button{font-size:1rem;padding:12px 14px;border-radius:12px;border:2px solid #C62828;background:#fff;color:#212121;cursor:pointer;min-height:48px}
+.d02 button.done{background:#C62828;color:#fff}
+.d02 button:active{transform:scale(.97)}
+.d02 input[type=text],.d02 textarea,.d02 select{font-size:1rem;padding:11px;border-radius:10px;border:2px solid #9E9E9E;width:100%;box-sizing:border-box;margin:4px 0;min-height:48px}
+.d02 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.d02 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.d02 .grid .cell{min-height:56px;font-size:1.2rem}
+.d02 .card{border:2px dashed #C62828;border-radius:12px;padding:12px;margin:10px 0;background:#FFEBEE}
+.d02 .big{font-size:1.3rem;text-align:center;padding:8px}
+.d02 .scene{font-size:1.6rem;text-align:center;padding:10px;letter-spacing:.1em}
+.d02 .bar{height:12px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD54F,#FF8F00);width:0%}
+.d02 .flip{transform:rotate(180deg);border:1px dashed #9E9E9E;border-radius:12px;padding:10px;margin:10px 0}
+.d02 ul.lst{list-style:none;padding:0;margin:8px 0}
+.d02 ul.lst li{border:1px solid #E0E0E0;border-radius:10px;padding:8px 10px;margin:6px 0}
+.d02 .holdbar{height:10px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .holdbar i{display:block;height:100%;background:#C62828;width:0%}
+body.fm-on section.d02{display:none!important}
+</style>
+<h3>🔗 Bond Wing Pair Sortie</h3>
+<p>A separate same-phone co-op sortie: two flipped stick zones at opposite ends, and a golden tether between the two planes. Stay close and the tether grants a shared shield; drift apart and the tether breaks — the run does not. Solo scoring unchanged.</p><div class="flip"><p><strong>Far plane</strong> stick:</p><div class="row"><button type="button" class="pull2">🕹️ Pull in</button></div></div><div class="scene sky">🛩️ · · · · · 🛩️</div><div class="bar"><i class="tether"></i></div><p class="tstate">Tether: —</p><div><p><strong>Near plane</strong> stick:</p><div class="row"><button type="button" class="pull1">🕹️ Pull in</button></div></div><div class="row"><button type="button" class="end">🏁 End sortie & debrief</button></div>
+<p class="status" role="status"></p>
+</section>
+<script>
+(function(){
+var root=document.getElementById('jan2-skypatrol-19');
+if(!root) return;
+var KEY='jan2.skypatrol.19.v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+function say(t){ root.querySelector('.status').textContent=t; }
+
+var d=load(); if(typeof d.dist!=='number') d.dist=3; if(typeof d.linked!=='number') d.linked=0; if(typeof d.ticks!=='number') d.ticks=0;
+var iv=null;
+function render(){
+ root.querySelector('.tether').style.width=Math.max(0,(5-d.dist)*20)+'%';
+ var on=d.dist<=2;
+ root.querySelector('.tstate').textContent='Tether: '+(on?'🟡 LINKED — shared shield up':'⚪ broken — drift apart costs the shield, never the run');
+ root.querySelector('.sky').textContent= d.dist<=1?'🛩️🛡️🛩️':(d.dist<=3?'🛩️ · · 🛩️':'🛩️ · · · · · 🛩️');
+ if(d.done) say('Debrief: tether held for '+d.linked+' of '+d.ticks+' beats — formation is a team skill. Solo scores untouched.');
+ else say(on?'Linked and shielded — keep pulling in as you drift.':'Drifting! Either stick pulls its plane in.');
+}
+function tick(){ d.ticks++; if(d.dist<=2) d.linked++; d.dist=Math.min(5,d.dist+1); save(d); render(); }
+iv=setInterval(tick, 1600);
+root.querySelector('.pull1').addEventListener('click', function(){ d.dist=Math.max(0,d.dist-1); save(d); render(); });
+root.querySelector('.pull2').addEventListener('click', function(){ d.dist=Math.max(0,d.dist-1); save(d); render(); });
+root.querySelector('.end').addEventListener('click', function(){ if(iv){ clearInterval(iv); iv=null; } d.done=true; save(d); render(); });
+render();
+
+})();
+</script>
+<!-- /JAN2 skypatrol #19 -->
+
+<!-- JAN2 skypatrol #27 -->
+<section class="d02" id="jan2-skypatrol-27">
+<style>
+.d02{border:2px solid #C62828;border-radius:16px;padding:16px;margin:22px auto;max-width:560px;background:#fff;color:#212121;font-family:inherit}
+.d02 h3{margin:0 0 6px;font-size:1.12rem;color:#C62828}
+.d02 p{margin:4px 0;line-height:1.45}
+.d02 .status{font-weight:700;margin-top:10px;min-height:1.3em}
+.d02 button{font-size:1rem;padding:12px 14px;border-radius:12px;border:2px solid #C62828;background:#fff;color:#212121;cursor:pointer;min-height:48px}
+.d02 button.done{background:#C62828;color:#fff}
+.d02 button:active{transform:scale(.97)}
+.d02 input[type=text],.d02 textarea,.d02 select{font-size:1rem;padding:11px;border-radius:10px;border:2px solid #9E9E9E;width:100%;box-sizing:border-box;margin:4px 0;min-height:48px}
+.d02 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.d02 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.d02 .grid .cell{min-height:56px;font-size:1.2rem}
+.d02 .card{border:2px dashed #C62828;border-radius:12px;padding:12px;margin:10px 0;background:#FFEBEE}
+.d02 .big{font-size:1.3rem;text-align:center;padding:8px}
+.d02 .scene{font-size:1.6rem;text-align:center;padding:10px;letter-spacing:.1em}
+.d02 .bar{height:12px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD54F,#FF8F00);width:0%}
+.d02 .flip{transform:rotate(180deg);border:1px dashed #9E9E9E;border-radius:12px;padding:10px;margin:10px 0}
+.d02 ul.lst{list-style:none;padding:0;margin:8px 0}
+.d02 ul.lst li{border:1px solid #E0E0E0;border-radius:10px;padding:8px 10px;margin:6px 0}
+.d02 .holdbar{height:10px;background:#FFCDD2;border-radius:6px;overflow:hidden;margin:8px 0}
+.d02 .holdbar i{display:block;height:100%;background:#C62828;width:0%}
+body.fm-on section.d02{display:none!important}
+</style>
+<h3>🔗 Flipped-End Revive</h3>
+<p>In the Bond Wing sortie, a downed partner is revived from the OPPOSITE end of the phone: the standing player holds their end while the tether re-forms. Helping is a physical hold, not a menu tap.</p><div class="scene sky">🛩️ · · · 💥🛩️ (partner down)</div><div class="flip"><p><strong>Your end</strong> — hold to re-form the tether:</p><div class="row"><button type="button" class="hold">🔗 HOLD — re-form the tether</button></div></div><div class="holdbar"><i></i></div>
+<p class="status" role="status"></p>
+</section>
+<script>
+(function(){
+var root=document.getElementById('jan2-skypatrol-27');
+if(!root) return;
+var KEY='jan2.skypatrol.27.v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+function say(t){ root.querySelector('.status').textContent=t; }
+
+var d=load(); var iv=null;
+function render(){ if(d.revived){ root.querySelector('.sky').textContent='🛩️ 🔗 🛩️ — tether re-formed'; root.querySelector('.holdbar i').style.width='100%'; say('Partner revived 🔗 — three seconds of holding, from the far end of one phone.'); } }
+var btn=root.querySelector('.hold');
+btn.addEventListener('pointerdown', function(){ if(d.revived) return; var t0=Date.now(); iv=setInterval(function(){ var p=Math.min(100,(Date.now()-t0)/3000*100); root.querySelector('.holdbar i').style.width=p+'%'; if(p>=100){ clearInterval(iv); d.revived=true; save(d); render(); } },40); });
+btn.addEventListener('pointerup', function(){ if(iv){ clearInterval(iv); iv=null; if(!d.revived){ root.querySelector('.holdbar i').style.width='0%'; say('The tether slipped — hold the full three seconds.'); } } });
+render(); if(!d.revived) say('Your partner is down. Hold your end — all three seconds.');
+
+})();
+</script>
+<!-- /JAN2 skypatrol #27 -->
 </body>
 </html>
